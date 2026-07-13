@@ -4,6 +4,8 @@ A launcher plugin that brings XDG recent files into DankMaterialShell's unified
 search. It works without a trigger prefix, so recent files appear alongside apps
 and other results in the launcher's **All** tab.
 
+![Recent Files search result](screenshot.png)
+
 ## Features
 
 - Searches file names and full paths
