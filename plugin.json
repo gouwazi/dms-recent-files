@@ -2,13 +2,14 @@
 	"id": "recentFiles",
 	"name": "Recent Files",
 	"description": "Search recently opened XDG files directly from the launcher",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"author": "Xianggang Wang",
 	"type": "launcher",
 	"capabilities": ["launcher"],
 	"component": "./RecentFiles.qml",
-	"trigger": "",
+	"settings": "./RecentFilesSettings.qml",
+	"trigger": "rf",
 	"icon": "history",
 	"requires_dms": ">=1.5.0",
-	"permissions": ["settings_write"]
+	"permissions": ["settings_read", "settings_write"]
 }

@@ -1,12 +1,14 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.Common
 
 Item {
 	id: root
 
 	property var pluginService: null
-	property string trigger: ""
+	property string trigger: "rf"
+	property int maxResults: 12
 	property var recentFiles: []
 
 	signal itemsChanged()
@@ -82,7 +84,7 @@ Item {
 		const matches = needle.length === 0 ? recentFiles : recentFiles.filter(entry =>
 			entry.name.toLowerCase().includes(needle) || entry.path.toLowerCase().includes(needle));
 
-		return matches.slice(0, 12).map(entry => ({
+		return matches.slice(0, maxResults).map(entry => ({
 			name: entry.name,
 			icon: entry.icon,
 			comment: entry.path,
@@ -96,14 +98,48 @@ Item {
 			Qt.openUrlExternally(item.action);
 	}
 
+	function loadSettings() {
+		if (!pluginService)
+			return;
+
+		const noTrigger = pluginService.loadPluginData("recentFiles", "noTrigger", false);
+		let configuredTrigger = pluginService.loadPluginData("recentFiles", "trigger", "rf");
+		if (!noTrigger && (!configuredTrigger || configuredTrigger.trim().length === 0)) {
+			configuredTrigger = "rf";
+			pluginService.savePluginData("recentFiles", "trigger", configuredTrigger);
+		}
+		trigger = configuredTrigger || "rf";
+		if (SettingsData.getPluginAllowWithoutTrigger("recentFiles") !== noTrigger)
+			SettingsData.setPluginAllowWithoutTrigger("recentFiles", noTrigger);
+		const configuredMax = Number(pluginService.loadPluginData("recentFiles", "maxResults", 12));
+		maxResults = Math.max(1, Math.min(50, configuredMax || 12));
+	}
+
 	Component.onCompleted: {
 		if (pluginService) {
-			pluginService.savePluginData("recentFiles", "noTrigger", true);
-			pluginService.savePluginData("recentFiles", "trigger", "");
+			const settingsVersion = pluginService.loadPluginData("recentFiles", "settingsVersion", 0);
+			if (settingsVersion < 1) {
+				pluginService.savePluginData("recentFiles", "trigger", "rf");
+				pluginService.savePluginData("recentFiles", "noTrigger", false);
+				pluginService.savePluginData("recentFiles", "settingsVersion", 1);
+			}
+			loadSettings();
 		}
 		const contents = recentFile.text();
 		if (contents)
 			parseRecentFiles(contents);
+	}
+
+	Connections {
+		target: pluginService
+		enabled: pluginService !== null
+
+		function onPluginDataChanged(changedPluginId) {
+			if (changedPluginId !== "recentFiles")
+				return;
+			root.loadSettings();
+			root.itemsChanged();
+		}
 	}
 
 	FileView {
