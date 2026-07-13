@@ -3,7 +3,7 @@
 	"name": "Recent Files",
 	"description": "Search recently opened XDG files directly from the launcher",
 	"version": "1.0.0",
-	"author": "gouwazi",
+	"author": "Xianggang Wang",
 	"type": "launcher",
 	"capabilities": ["launcher"],
 	"component": "./RecentFiles.qml",
