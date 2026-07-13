@@ -1,0 +1,14 @@
+{
+	"id": "recentFiles",
+	"name": "Recent Files",
+	"description": "Search recently opened XDG files directly from the launcher",
+	"version": "1.0.0",
+	"author": "gouwazi",
+	"type": "launcher",
+	"capabilities": ["launcher"],
+	"component": "./RecentFiles.qml",
+	"trigger": "",
+	"icon": "history",
+	"requires_dms": ">=1.5.0",
+	"permissions": ["settings_write"]
+}
