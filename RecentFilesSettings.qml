@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Modules.Plugins
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginSettings {
 	id: root
@@ -59,7 +60,7 @@ PluginSettings {
 			wrapMode: Text.WordWrap
 		}
 
-		DankTextField {
+		DTextField {
 			id: maxResultsField
 			width: 120
 			placeholderText: "12"
